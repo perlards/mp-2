@@ -6,7 +6,7 @@ import type {Dog} from "./interfaces/Dog.ts";
 const ParentDiv=styled.div`
     width: 80vw;
     margin: auto;
-    border: 5px darkgoldenrod solid;
+    border: 5px darkred solid;
 `;
 
 export default function App(){
@@ -19,15 +19,15 @@ export default function App(){
         async function fetchData(): Promise<void> {
             const rawData = await fetch("https://dog.ceo/api/breed/hound/images/random/10");
             const jsonData = await rawData.json();
-
+//
             const results: Dog[] = jsonData.message.map((url: string, index: number) => {
-              const breedMatch = url.split('/')[4]; // extracts breed like "hound-afghan"
-              return {
-                  id: index + 1,
-                  breed: breedMatch,
-                  image: url
-              };
-          });
+            const breedMatch = url.split('/')[4]; 
+            return {
+                id: index + 1,
+                breed: breedMatch,
+                image: url
+            };
+        });
 
             setData(results);
         }
@@ -38,7 +38,7 @@ export default function App(){
 
     return(
         <ParentDiv>
-          <h1>pups 🐕</h1>
+        <h1>pups 🐕</h1>
             <DogPics data={data}/>
         </ParentDiv>
     )

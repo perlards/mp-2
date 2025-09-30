@@ -5,7 +5,7 @@ const AllCharsDiv=styled.div`
     display: flex;
     flex-flow: row wrap;    
     justify-content: space-evenly;
-    background-color: bisque;
+    background-color: #440D0F;
 `;
 
 const SingleCharDiv=styled.div<{status: string}>`
@@ -15,7 +15,7 @@ const SingleCharDiv=styled.div<{status: string}>`
     max-width: 30%;
     padding: 2%;
     margin: 1%;
-    background-color: ${(props)=>(props.status === "Alive" ? 'darkorange' : 'black')};
+    background-color: ${(props)=>(props.status === "Alive" ? 'darkred' : 'black')};
     color: ${(props) => (props.status !== "Alive" ? 'white' : 'black')};
     border: 3px darkred solid;
     font: italic small-caps bold calc(2px + 1vw) Papyrus, fantasy;
